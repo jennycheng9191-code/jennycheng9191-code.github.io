@@ -1,6 +1,6 @@
 {
   "comment": "站清單。以後新站就在對應 group 的 items 加一筆。欄位說明：name=中文站名／repo=GitHub repo 名／url=網址（private 無網頁時填 repo 網址）／desc=一句用途／scope=涵蓋範圍／freq=更新頻率／gated=是否需要密碼／accent=卡片色條／repoUrl=原始碼連結",
-  "updated": "2026-10-18",
+  "updated": "2026-11-19",
   "groups": [
     {
       "title": "總經與債市研究",
@@ -106,6 +106,17 @@
           "gated": false,
           "accent": "#F7A8C4",
           "repoUrl": "https://github.com/jennycheng9191-code/sudoku"
+        },
+        {
+          "name": "AI 應用規劃師題庫",
+          "repo": "ai-planner-quiz",
+          "url": "https://jennycheng9191-code.github.io/ai-planner-quiz/",
+          "desc": "iPAS AI 應用規劃師備考：模擬考、逐題練習、錯題本、章節弱點分析，每題附解析與出處",
+          "scope": "初級兩科各 300 題（考古題 200＋學習指引與參考書目新題 100），可公開分享",
+          "freq": "加考古題或新題才更新",
+          "gated": false,
+          "accent": "#2F5BD3",
+          "repoUrl": "https://github.com/jennycheng9191-code/ai-planner-quiz"
         }
       ]
     }
