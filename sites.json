@@ -1,6 +1,6 @@
 {
   "comment": "站清單。以後新站就在對應 group 的 items 加一筆。欄位說明：name=中文站名／repo=GitHub repo 名／url=網址（private 無網頁時填 repo 網址）／desc=一句用途／scope=涵蓋範圍／freq=更新頻率／gated=是否需要密碼／accent=卡片色條／repoUrl=原始碼連結",
-  "updated": "2026-11-19",
+  "updated": "2026-12-22",
   "groups": [
     {
       "title": "總經與債市研究",
@@ -117,6 +117,17 @@
           "gated": false,
           "accent": "#2F5BD3",
           "repoUrl": "https://github.com/jennycheng9191-code/ai-planner-quiz"
+        },
+        {
+          "name": "七脈輪水晶圖鑑",
+          "repo": "crystal-chakra-guide",
+          "url": "https://jennycheng9191-code.github.io/crystal-chakra-guide/",
+          "desc": "依七脈輪查水晶：物理性質、鑑定與購買、民俗功效、五行與搭配",
+          "scope": "56 顆礦石／七脈輪＋全脈輪，可依五行或鑑定提示篩選，可公開分享",
+          "freq": "加水晶才更新",
+          "gated": false,
+          "accent": "#9B7BB8",
+          "repoUrl": "https://github.com/jennycheng9191-code/crystal-chakra-guide"
         }
       ]
     }
