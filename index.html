@@ -129,15 +129,15 @@ function card(item){
   const top = el('div', 'card-top');
   const left = el('div');
   left.append(el('div', 'name', item.name));
-  left.append(el('div', 'repo', item.repo));
+  if (item.repo) left.append(el('div', 'repo', item.repo));
   top.append(left);
 
   const badge = el('span', item.gated ? 'lock' : 'lock open',
-                   item.gated ? '🔒 需要密碼' : '公開');
+                   item.badge || (item.gated ? '🔒 需要密碼' : '公開'));
   top.append(badge);
   a.append(top);
 
-  a.append(el('p', 'desc', item.desc));
+  if (item.desc) a.append(el('p', 'desc', item.desc));
   if (item.scope) a.append(el('p', 'scope', item.scope));
 
   const foot = el('div', 'foot');
