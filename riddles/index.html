@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國小腦筋急轉彎</title>
+<meta name="claude:search" content="適合國小學生的 200 題腦筋急轉彎題目卡。點「換一題」隨機換題，點「看答案」揭曉答案，可依低、中、高年級篩選。黃色底、大字題目，搭配會變表情的卡通大腦。也可稱為猜謎遊戲、brain teasers、riddle cards、團康題庫。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd12e,#2a1748);--ink:light-dark(#2a1748,#fff3cf);--card:light-dark(#fff,#3d2566);--pop:light-dark(#d92b57,#ffd12e);--popink:light-dark(#fff,#2a1748);--line:light-dark(#2a1748,#fff3cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:760px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--pop);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+h1{margin:0;font-size:26px;font-weight:900;line-height:1.2}
+#count{margin:0;font-variant-numeric:tabular-nums}
+#levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#levels button{border:3px solid var(--line);border-radius:14px;background:none;padding:4px;font-size:16px}
+#levels button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+</style>
+<header><h1>國小腦筋急轉彎</h1><p id="count"></p></header>
+<div id="levels" role="group" aria-label="選擇年級">
+<button id="lv-all" data-l="-1">全部</button><button id="lv-low" data-l="0">低年級</button><button id="lv-mid" data-l="1">中年級</button><button id="lv-high" data-l="2">高年級</button>
+</div>
+<style>
+#card{flex:1;min-height:400px;width:100%;border:4px solid var(--line);border-radius:32px;background:var(--card);padding:18px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#card svg{width:min(46%,210px);height:auto;flex:none}
+#q{font-size:clamp(25px,6.4vw,38px);font-weight:900;line-height:1.35;text-wrap:balance}
+#a{min-height:3.2em;display:grid;place-items:center;width:100%;font-size:clamp(20px,5vw,28px);line-height:1.35}
+#a span{background:var(--pop);color:var(--popink);border-radius:18px;padding:10px 18px;text-wrap:balance;animation:pop .25s ease-out}
+#a small{font-size:16px;font-weight:500}
+@keyframes pop{from{transform:scale(.8)}}
+.happy{display:none}.on .happy{display:inline}.on .think{display:none}
+nav{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;padding-bottom:6px}
+nav button{min-height:62px;border-radius:20px;border:4px solid var(--line);background:var(--card);font-size:20px;padding:0 14px}
+#next{background:var(--line);color:var(--bg)}
+</style>
+<button id="card" aria-label="題目卡，點一下看答案">
+<svg viewBox="0 0 220 180" aria-hidden="true">
+<ellipse cx="110" cy="170" rx="62" ry="7" fill="#2a1748" opacity=".18"/>
+<g fill="none" stroke="#2a1748" stroke-width="7" stroke-linecap="round"><path d="M88 138v28h-12M132 138v28h12"/><g class="think"><path d="M36 100q-22 20-8 36M184 100q14 26-34 30"/></g><g class="happy"><path d="M36 92Q10 78 12 48M184 92q26-14 24-44"/></g></g>
+<path d="M110 22c-16-14-42-8-46 10-20-2-34 16-28 32-16 10-14 34 2 42 0 20 22 32 38 24 10 14 58 14 68 0 16 8 38-4 38-24 16-8 18-32 2-42 6-16-8-34-28-32-4-18-30-24-46-10z" fill="#ff8fab" stroke="#2a1748" stroke-width="6" stroke-linejoin="round"/>
+<path d="M38 106c0 20 22 32 38 24 10 14 58 14 68 0 16 8 38-4 38-24-24 18-120 18-144 0z" fill="#e8587f"/>
+<g fill="none" stroke="#c93a66" stroke-width="5" stroke-linecap="round"><path d="M110 26v22M66 36q4 14 18 14M154 36q-4 14-18 14M40 66q12-2 16 8M180 66q-12-2-16 8"/></g>
+<g class="think"><circle cx="86" cy="80" r="14" fill="#fff"/><circle cx="134" cy="80" r="14" fill="#fff"/><circle cx="90" cy="75" r="7" fill="#2a1748"/><circle cx="138" cy="75" r="7" fill="#2a1748"/><path d="M100 110q8-6 18 0" fill="none" stroke="#2a1748" stroke-width="6" stroke-linecap="round"/></g>
+<g class="happy"><path d="M72 82q14-18 28 0M120 82q14-18 28 0" fill="none" stroke="#2a1748" stroke-width="7" stroke-linecap="round"/><path d="M84 98h52q-4 28-26 28t-26-28z" fill="#2a1748"/><path d="M96 118q14-10 28 0-6 8-14 8t-14-8z" fill="#ffd12e"/></g>
+</svg>
+<span id="q"></span>
+<span id="a" aria-live="polite"></span>
+</button>
+<nav><button id="prev">上一題</button><button id="show">看答案</button><button id="next">換一題</button></nav>
+</main>
+<script>
+{
+// 每行：題目|答案|補充（可省略）。順序是:低、中、高年級
+const SETS=[`
+什麼瓜不能吃？|傻瓜
+什麼瓜長在頭上？|腦袋瓜
+什麼布剪不斷？|瀑布
+什麼門永遠關不上？|球門
+什麼水不能喝？|薪水
+什麼蛋不能吃？|鴨蛋|考試考零分的那種
+什麼車不能坐？|風車
+什麼馬不會跑？|木馬
+什麼球不能拍？|地球
+什麼花不能摘？|雪花
+什麼花會飛上天，還會「砰」一聲？|煙花|就是煙火
+什麼牛不吃草？|蝸牛
+什麼牛最會騙人？|吹牛
+什麼帽子不能戴？|螺絲帽
+什麼魚不能吃？|木魚
+什麼魚不是魚，還會噴墨汁？|章魚
+什麼雞沒有翅膀？|田雞|就是青蛙
+什麼狗不會叫？|熱狗
+什麼虎不會咬人？|壁虎
+什麼虎做事最隨便？|馬虎
+什麼人不怕冷，只怕熱？|雪人
+什麼人沒有生命，卻會走路和說話？|機器人
+什麼人整天站在田裡，不用吃飯？|稻草人
+什麼床不能睡？|牙床
+什麼海沒有水？|人山人海
+什麼餅不能吃？|鐵餅
+什麼傘不能擋雨？|降落傘
+什麼池不能游泳？|電池
+什麼筆不能寫字？|電筆
+什麼龍不會飛，家裡就有？|水龍頭
+什麼鼠不怕貓，還天天被人抓著？|滑鼠
+什麼星星不在天上，而在海裡？|海星
+什麼包不能背，但可以吃？|麵包
+什麼鴨不會游泳？|烤鴨
+什麼山不能爬，還會在海上漂？|冰山
+什麼路不能走？|電路
+什麼豆不能吃，還長在臉上？|青春痘
+什麼鳥不會飛，卻很會游泳？|企鵝
+什麼糕不能吃？|糟糕
+什麼梯子不用爬，就能上樓？|電梯
+什麼嘴不會說話？|茶壺嘴
+什麼心不會跳，還很好吃？|點心
+什麼針不能縫衣服？|時鐘的指針
+什麼蟲最愛看書？|書蟲|就是很愛看書的人
+什麼皮最會搗蛋？|調皮
+什麼「傘」長在地上，還可以吃？|香菇
+什麼船不在水裡，在天上飛？|太空船
+什麼手沒有手指？|門把手
+什麼耳朵聽不到聲音？|木耳
+什麼屋子住著很多人，卻都不說話？|相簿
+什麼腳不會走路，長在牆邊？|牆腳
+什麼頭最硬，又沒有頭髮？|石頭
+什麼舌頭嚐不出味道？|鞋舌
+什麼球輕輕一碰就破？|泡泡球
+什麼河沒有水，晚上才看得到？|銀河
+什麼衣服不能穿，卻很甜？|糖衣
+什麼襪子不穿在腳上，還會裝禮物？|聖誕襪
+什麼樹不用澆水，還會掛滿燈？|聖誕樹
+什麼蛇不會咬人，還能玩？|貪食蛇遊戲
+誰走到哪裡，都背著自己的房子？|蝸牛
+什麼熊不會爬樹，小朋友卻愛抱著睡？|玩具熊
+什麼果不能吃？|後果
+什麼瓶子不能裝水？|破瓶子
+什麼尺不能量東西？|公尺|它是長度單位
+什麼貓不抓老鼠，還常有黑眼圈？|貓熊
+什麼馬生活在海裡？|海馬
+什麼獅子不會動，常常坐在廟門口？|石獅子
+什麼燈不用插電，元宵節可以猜？|燈謎
+什麼豹生活在海裡？|海豹
+什麼氣球不用吹，就能載人上天？|熱氣球
+`,`
+什麼東西越洗越髒？|水
+什麼東西明明是你的，別人卻用得比你多？|你的名字
+小明的爸爸有三個兒子，老大叫大毛，老二叫二毛，老三叫什麼？|小明
+一年之中，哪個月有 28 天？|每個月都有
+什麼東西破了，大家反而很高興？|紀錄
+什麼東西有腳，卻不會走路？|桌子
+什麼東西有牙齒，卻不會咬人？|梳子
+什麼東西天氣越熱，爬得越高？|溫度計裡的紅線
+什麼東西打破了才能吃？|雞蛋
+黑雞和白雞，誰比較厲害？|黑雞|黑雞會生白蛋，白雞不會生黑蛋
+把大象放進冰箱，要幾個步驟？|三個|打開門、放進去、關上門
+大象已經在冰箱裡了，要把長頸鹿放進同一個冰箱，要幾個步驟？|四個|開門、拿出大象、放進長頸鹿、關門
+什麼東西有很多洞，卻能裝水？|海綿
+什麼東西越剪越大？|紙上的洞
+陽光下，什麼東西你走它也走，你停它也停？|影子
+什麼東西只能用左手拿，不能用右手拿？|自己的右手
+什麼東西沒有腳，卻能走遍全世界？|信
+媽媽買了 10 顆蛋，打破 2 顆、煎了 2 顆、吃了 2 顆，最少用掉幾顆？|2 顆|打破、煎、吃的可以是同樣那 2 顆
+要讓「冰」最快變成「水」，該怎麼做？|把「冰」字的兩點拿掉
+哪個地方別人站得到，你自己永遠站不到？|你自己的背後
+什麼東西越曬越濕？|冰塊
+什麼東西越挖越大？|洞
+什麼東西每天撕一張，一年就撕完了？|日曆
+什麼東西你一說話，它就不見了？|安靜
+什麼東西越多，你看到的就越少？|黑暗
+早餐前絕對不能吃什麼？|午餐和晚餐
+兩個爸爸和兩個兒子去吃漢堡，每人一個，為什麼只買 3 個？|他們是爺爺、爸爸和兒子
+電動火車往北開，風往南吹，煙往哪邊飄？|沒有煙|電動火車不會冒煙
+什麼東西有脖子，卻沒有頭？|瓶子
+什麼東西有城市、有河流，卻沒有人住？|地圖
+什麼東西越用越短？|鉛筆
+在山谷裡，你對它喊一句，它就還你一句，它是誰？|回音
+什麼東西滿身都是字，自己卻一個字也不認識？|書
+什麼東西永遠在你前面，你卻看不到？|未來
+小美已經 8 歲了，為什麼只過了 2 次真正的生日？|她在 2 月 29 日出生
+盤子裡有 5 顆蘋果，5 個小朋友每人拿 1 顆，盤子裡為什麼還有 1 顆？|最後一人連盤子一起拿走
+蝸牛從臺北爬到高雄，為什麼只花 1 分鐘？|牠在地圖上爬
+正方形的桌面切掉 1 個角，還剩幾個角？|5 個|從兩邊的中間斜切一刀，就會多出一個角
+什麼東西買來是黑的，用的時候是紅的，用完是灰的？|木炭
+什麼東西能裝滿整個房間，卻不占位置？|燈光
+什麼東西你看得到別人的，不照鏡子卻看不到自己的？|眼睛
+什麼東西要先丟出去，才能收回來？|漁網
+什麼東西一直在跑，卻從來不會喘？|河水
+什麼東西越分享越多？|快樂
+什麼動物坐著比站著高？|狗
+什麼日子每天都快到了，卻永遠不會到？|明天
+「一」加「一」，什麼時候等於「王」？|把「一＋一」由上往下寫的時候
+「口」裡面放一個「人」，是什麼字？|囚
+一條繩子剪 3 刀，會變成幾段？|4 段|繩子拉直，一刀剪一處
+排隊時，小華前面有 3 人，後面有 3 人，一共幾人？|7 人|別忘了小華自己
+農夫有 10 隻羊，除了 7 隻以外都跑掉了，還剩幾隻？|7 隻
+什麼東西把別人擦乾了，自己卻濕了？|毛巾
+什麼東西有五根手指，卻沒有骨頭？|手套
+什麼東西越打它，大家越想跟著跳舞？|鼓
+誰總是你笑他也笑，你哭他也哭？|鏡子裡的自己
+「木」加「木」是「林」，三個「木」是什麼字？|森
+「日」加一筆，可以變成什麼字？|田、目、白、旦、由、甲、申……|你能想到幾個？
+7 個小朋友玩捉迷藏，已經找到 4 個，還有幾個躲著？|2 個|因為有 1 個是鬼
+小明有 3 個姊妹，每個姊妹都有 1 個兄弟，家裡共有幾個小孩？|4 個|那個兄弟就是小明
+什麼東西下雨時張開，雨停了就收起來？|雨傘
+什麼東西整天在牆上走，卻一步也沒離開？|時鐘
+什麼東西肚子裡全是衣服，還會轉個不停？|洗衣機
+什麼東西生下來就有鬍子？|小貓
+什麼東西吃飽了就站起來，餓了就趴下？|米袋
+什麼東西白天和晚上都張著嘴，專門等人寄信？|郵筒
+什麼東西沒有翅膀，卻能飛上天，還怕斷線？|風箏
+哪個字裡面擠了三個人？|「眾」字
+什麼東西倒過來，會多 3？|數字 6|倒過來變成 9
+什麼東西走路時總是一前一後，睡覺時才並排？|鞋子
+誰天天去醫院，卻從來不看病？|在醫院上班的人
+什麼東西沒有嘴巴，卻能告訴你現在幾點？|時鐘
+小豬跑得很快，後來為什麼撞到樹？|牠不會「腦筋急轉彎」
+魚缸裡有 10 條魚，睡著了 2 條，魚缸裡還有幾條？|10 條
+公雞在屋頂上下蛋，蛋會往哪邊滾？|不會滾|公雞不會下蛋
+什麼東西沒有手，卻會敲你家的門窗？|風
+什麼東西自己不會動，卻能帶你上樓和下樓？|樓梯
+什麼路最窄？|冤家路窄
+什麼東西越吹越大，吹過頭就「砰」？|氣球
+什麼「杯」不能裝水，大家卻搶著要？|世界盃|「盃」是獎盃的盃
+什麼東西要用力拍，它才會跳起來？|皮球
+`,`
+賽跑時，你超過了第二名，你是第幾名？|第二名
+1 公斤的棉花和 1 公斤的鐵，哪個重？|一樣重
+什麼東西只會往上加，永遠不會往下減？|年齡
+一個人在大雨中沒撐傘、沒戴帽子，頭髮卻一根都沒濕，為什麼？|他是光頭
+樹上有 10 隻鳥，有人放鞭炮，嚇飛了 1 隻，樹上還剩幾隻？|0 隻|鞭炮一響，全都嚇飛了
+點著 5 根蠟燭，風吹熄了 2 根，最後會剩下幾根？|2 根|沒熄的 3 根都燒完了
+哪個字全世界的人都會念「錯」？|「錯」字
+什麼東西你給了別人，自己還得守住？|承諾
+你只有一根火柴，屋裡有蠟燭、油燈和火爐，要先點哪個？|先點火柴
+媽媽有 6 顆蘋果，要平分給 7 個小孩，怎麼分最公平？|打成蘋果汁
+3 個人 3 分鐘吃完 3 顆蘋果，照這個速度，100 個人吃完 100 顆要幾分鐘？|3 分鐘
+3 隻貓 3 分鐘抓 3 隻老鼠，照這個速度，1 隻貓抓 1 隻要幾分鐘？|3 分鐘
+從 1 數到 100，會遇到幾個有「9」的數字？|19 個|99 只算一個
+爸爸 30 歲時小明 5 歲，小明 10 歲時爸爸幾歲？|35 歲
+半夜 12 點下大雨，72 小時後會出太陽嗎？|不會|那時還是半夜 12 點
+從 1 樓爬到 3 樓要 2 分鐘，照這個速度，從 1 樓爬到 6 樓要幾分鐘？|5 分鐘|爬一層 1 分鐘，一共爬 5 層
+池塘的荷葉每天多一倍，第 10 天長滿，哪一天長到一半？|第 9 天
+哪兩個相同的數字，相加和相乘的答案一樣？|2 和 2|0 和 0 也可以
+什麼東西屬於你，卻要靠別人說你才有？|綽號
+什麼東西一說出口，就不再是它了？|祕密
+什麼東西你不能借給別人，用完也不能再買？|時間
+什麼東西你越努力找，它越不來，不理它反而自己來？|睡意
+蝸牛白天往上爬 3 公尺，晚上滑下 2 公尺，井深 5 公尺，第幾天爬出來？|第 3 天|第 3 天從 2 公尺爬到 5 公尺，已經出井了
+一根木頭鋸成 5 段，每鋸一次要 2 分鐘，一共要幾分鐘？|8 分鐘|只需要鋸 4 次
+時鐘 3 點敲 3 下用了 2 秒，6 點敲 6 下要幾秒？|5 秒|算的是中間的間隔，共 5 個
+一條路長 10 公尺，每隔 1 公尺種一棵樹，兩端都種，共要幾棵？|11 棵
+籃子裡有 3 顆蘋果，你拿走 2 顆，你有幾顆？|2 顆|就是你拿走的那 2 顆
+賽跑時，你有可能超過最後一名，變成倒數第二名嗎？|不可能|最後一名的後面沒有人
+聖母峰被發現以前，世界最高的山是哪一座？|還是聖母峰|只是還沒被發現
+30 除以二分之一，再加 10，是多少？|70|除以二分之一等於乘以 2
+你開一輛公車，先上來 5 人，又下去 2 人，請問司機幾歲？|你幾歲，司機就幾歲|開車的人就是你
+醫生給你 3 顆藥，每半小時吃 1 顆，吃完要多久？|1 小時|第一顆是一開始就吃的
+飛機上的「黑盒子」，通常是什麼顏色？|橘色|這樣比較容易找到
+用 3 個「9」，怎麼算出 10？|9 ÷ 9 ＋ 9
+用 8 個「8」相加，怎麼得到 1000？|888＋88＋8＋8＋8
+什麼時候 9 加 5 會等於 2？|看時鐘的時候|9 點再過 5 小時是 2 點
+什麼時候 4 減 1 會等於 5？|四邊形剪掉一個角的時候|會變成五邊形
+房間四個角落各有 1 隻貓，每隻貓都看到 3 隻貓，房間裡共有幾隻？|4 隻
+桌上有 1 杯水，不能碰杯子，要怎麼喝到水？|用吸管
+船邊掛著繩梯，最下面一階剛好碰到水面。水位上升 1 公尺，會淹到幾階？|一樣，不會淹更多|船會跟著水一起升高
+一個人住 10 樓，平常搭電梯只到 7 樓，下雨天才能到 10 樓，為什麼？|他個子矮，要用雨傘才按得到 10 樓
+小明昨天說的「明天」，是哪一天？|今天
+後天的前天，是哪一天？|今天
+如果昨天的明天是星期三，今天是星期幾？|星期三
+什麼東西你丟掉它之後，別人都看得出來，自己卻最難找回來？|面子
+哪個成語說的動物最多，卻沒寫是哪一種？|百獸率舞
+哪個成語裡，從頭到尾都在算數，還越算越亂？|七上八下
+小華說：「我說的這句話是假的。」他說的是真話還是假話？|都不對|說真變假、說假變真，這叫「悖論」
+什麼東西沒有生命，卻有「出生地」，還到過很多人的口袋？|錢幣
+一本書放在地上，為什麼沒有人跨得過去？|書放在牆邊
+`];
+const ALL=SETS.flatMap((s,l)=>s.trim().split('\n').map(r=>{const[q,a,n]=r.split('|');return{q,a,n,l}}));
+const $=i=>document.getElementById(i),KEY='riddles1';
+let level=-1,order=[],pos=0,open=false;
+const shuffle=()=>{const last=order[pos];order=ALL.map((_,i)=>i).filter(i=>level<0||ALL[i].l===level);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  if(order[0]===last)order.push(order.shift());pos=0};
+const draw=()=>{const r=ALL[order[pos]];
+  $('q').textContent=r.q;$('a').textContent='';
+  if(open){const s=document.createElement('span');s.textContent=r.a;
+    if(r.n){const n=document.createElement('small');n.textContent=r.n;s.append(document.createElement('br'),n)}
+    $('a').append(s)}
+  $('card').classList.toggle('on',open);
+  $('card').setAttribute('aria-label',r.q+(open?' 答案：'+r.a+(r.n?'，'+r.n:''):' 點一下看答案'));
+  $('show').textContent=open?'蓋住答案':'看答案';
+  $('count').textContent=`第 ${pos+1} 題，共 ${order.length} 題`;
+  $('prev').disabled=!pos;$('prev').style.opacity=pos?1:.4;
+  for(const b of $('levels').children)b.setAttribute('aria-pressed',+b.dataset.l===level);
+  try{localStorage.setItem(KEY,JSON.stringify({level,order,pos}))}catch{}};
+const flip=()=>{open=!open;draw()};
+const next=()=>{open=false;if(pos+1<order.length)pos++;else shuffle();draw()};
+const prev=()=>{if(pos){pos--;open=false;draw()}};
+$('card').onclick=$('show').onclick=flip;$('next').onclick=next;$('prev').onclick=prev;
+$('levels').onclick=e=>{const b=e.target.closest('button');if(b){level=+b.dataset.l;open=false;shuffle();draw()}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.order.length&&s.order.every(i=>ALL[i])&&s.order[s.pos]!=null)({level,order,pos}=s)}catch{}
+if(!order.length)shuffle();
+draw();
+}
+</script>
+</body>
+</html>
