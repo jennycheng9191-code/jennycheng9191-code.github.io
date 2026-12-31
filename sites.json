@@ -55,7 +55,7 @@
           "repo": "tw-maturity-wall",
           "url": "https://jennycheng9191-code.github.io/tw-maturity-wall/",
           "desc": "台灣債券未來各年各月到期多少錢，誰要還最多",
-          "scope": "公債・公司債・金融債・地方債／分期還本已拆開，可公開分享",
+          "scope": "公債・公司債・金融債・地方債・國庫券／分期還本已拆開，可公開分享",
           "freq": "每日自動更新",
           "gated": false,
           "accent": "#338CED",
