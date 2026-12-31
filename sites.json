@@ -1,6 +1,6 @@
 {
   "comment": "站清單。以後新站就在對應 group 的 items 加一筆。欄位說明：name=中文站名／repo=GitHub repo 名／url=網址（private 無網頁時填 repo 網址）／desc=一句用途／scope=涵蓋範圍／freq=更新頻率／gated=是否需要密碼／badge=自訂右上角標記（有填就取代「公開／需要密碼」）／accent=卡片色條／repoUrl=原始碼連結",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "groups": [
     {
       "title": "總經與債市研究",
@@ -60,6 +60,17 @@
           "gated": false,
           "accent": "#338CED",
           "repoUrl": "https://github.com/jennycheng9191-code/tw-maturity-wall"
+        },
+        {
+          "name": "公債標售與 NCD 利差",
+          "repo": "tw-bond-auctions",
+          "url": "https://jennycheng9191-code.github.io/tw-bond-auctions/",
+          "desc": "台灣公債每次標得好不好、誰在買、比央行定存單多賺幾 bp",
+          "scope": "2005 年起每次標售：得標利率・倍數・得標比重・NCD 利差・下一場標售",
+          "freq": "每日自動更新",
+          "gated": false,
+          "accent": "#3C8EA0",
+          "repoUrl": "https://github.com/jennycheng9191-code/tw-bond-auctions"
         },
         {
           "name": "台債冷券利率表",
