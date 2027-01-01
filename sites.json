@@ -62,10 +62,10 @@
           "repoUrl": "https://github.com/jennycheng9191-code/tw-maturity-wall"
         },
         {
-          "name": "公債標售與 NCD 利差",
+          "name": "台灣公債標售",
           "repo": "tw-bond-auctions",
           "url": "https://jennycheng9191-code.github.io/tw-bond-auctions/",
-          "desc": "台灣公債每次標得好不好、誰在買、比央行定存單多賺幾 bp",
+          "desc": "台灣公債每次標得好不好、誰在買",
           "scope": "2005 年起每次標售：得標利率・倍數・得標比重・NCD 利差・下一場標售",
           "freq": "每日自動更新",
           "gated": false,
