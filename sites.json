@@ -73,6 +73,17 @@
           "repoUrl": "https://github.com/jennycheng9191-code/tw-bond-auctions"
         },
         {
+          "name": "公司債與金融債發行",
+          "repo": "tw-corp-bonds",
+          "url": "https://jennycheng9191-code.github.io/tw-corp-bonds/",
+          "desc": "誰在發債、哪家券商主辦最多件、各評等票面利率多少",
+          "scope": "即將發行・每月發行金額・主辦承銷商件數・發行人排名・票面利率",
+          "freq": "每日自動更新",
+          "gated": false,
+          "accent": "#8A6FC0",
+          "repoUrl": "https://github.com/jennycheng9191-code/tw-corp-bonds"
+        },
+        {
           "name": "台債冷券利率表",
           "url": "https://claude.ai/artifact/FfG8cVK9axvNBxNUCUh75Q",
           "badge": "私人，需登入 Claude",
