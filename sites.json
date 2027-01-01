@@ -51,48 +51,15 @@
           "repoUrl": "https://github.com/jennycheng9191-code/ust-positioning"
         },
         {
-          "name": "台債到期牆",
-          "repo": "tw-maturity-wall",
-          "url": "https://jennycheng9191-code.github.io/tw-maturity-wall/",
-          "desc": "台灣債券未來各年各月到期多少錢，誰要還最多",
-          "scope": "公債・公司債・金融債・地方債・國庫券／分期還本已拆開，可公開分享",
+          "name": "台債供需",
+          "repo": "tw-bonds",
+          "url": "https://jennycheng9191-code.github.io/tw-bonds/",
+          "desc": "台灣債券要發多少、誰買走、何時到期，一頁切換",
+          "scope": "總覽・供給行事曆・公債標售・到期牆・公司債與金融債",
           "freq": "每日自動更新",
           "gated": false,
           "accent": "#338CED",
-          "repoUrl": "https://github.com/jennycheng9191-code/tw-maturity-wall"
-        },
-        {
-          "name": "台債供給行事曆",
-          "repo": "tw-supply-calendar",
-          "url": "https://jennycheng9191-code.github.io/tw-supply-calendar/",
-          "desc": "接下來哪天標什麼、標多少，扣掉到期後市場要多接多少",
-          "scope": "公債・國庫券・央行存單：標售日・到期日・每週與每月淨供給",
-          "freq": "每日自動更新",
-          "gated": false,
-          "accent": "#C77D2E",
-          "repoUrl": "https://github.com/jennycheng9191-code/tw-supply-calendar"
-        },
-        {
-          "name": "台灣公債標售",
-          "repo": "tw-bond-auctions",
-          "url": "https://jennycheng9191-code.github.io/tw-bond-auctions/",
-          "desc": "台灣公債每次標得好不好、誰在買",
-          "scope": "2005 年起每次標售：得標利率・倍數・得標比重・NCD 利差・下一場標售",
-          "freq": "每日自動更新",
-          "gated": false,
-          "accent": "#3C8EA0",
-          "repoUrl": "https://github.com/jennycheng9191-code/tw-bond-auctions"
-        },
-        {
-          "name": "公司債與金融債發行",
-          "repo": "tw-corp-bonds",
-          "url": "https://jennycheng9191-code.github.io/tw-corp-bonds/",
-          "desc": "誰在發債、哪家券商主辦最多件、各評等票面利率多少",
-          "scope": "即將發行・每月發行金額・主辦承銷商件數・發行人排名・票面利率",
-          "freq": "每日自動更新",
-          "gated": false,
-          "accent": "#8A6FC0",
-          "repoUrl": "https://github.com/jennycheng9191-code/tw-corp-bonds"
+          "repoUrl": "https://github.com/jennycheng9191-code/tw-bonds"
         },
         {
           "name": "台債冷券利率表",
