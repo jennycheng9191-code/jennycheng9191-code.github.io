@@ -62,6 +62,17 @@
           "repoUrl": "https://github.com/jennycheng9191-code/tw-maturity-wall"
         },
         {
+          "name": "台債供給行事曆",
+          "repo": "tw-supply-calendar",
+          "url": "https://jennycheng9191-code.github.io/tw-supply-calendar/",
+          "desc": "接下來哪天標什麼、標多少，扣掉到期後市場要多接多少",
+          "scope": "公債・國庫券・央行存單：標售日・到期日・每週與每月淨供給",
+          "freq": "每日自動更新",
+          "gated": false,
+          "accent": "#C77D2E",
+          "repoUrl": "https://github.com/jennycheng9191-code/tw-supply-calendar"
+        },
+        {
           "name": "台灣公債標售",
           "repo": "tw-bond-auctions",
           "url": "https://jennycheng9191-code.github.io/tw-bond-auctions/",
