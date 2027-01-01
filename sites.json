@@ -57,7 +57,7 @@
           "desc": "台灣債券要發多少、誰買走、何時到期，一頁切換",
           "scope": "總覽・供給行事曆・公債標售・到期牆・公司債與金融債",
           "freq": "每日自動更新",
-          "gated": false,
+          "gated": true,
           "accent": "#338CED",
           "repoUrl": "https://github.com/jennycheng9191-code/tw-bonds"
         },
